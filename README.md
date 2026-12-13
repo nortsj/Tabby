@@ -1,0 +1,3 @@
+## Requirements
+- Python 3
+- OpenCV (`opencv-python`)
