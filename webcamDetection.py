@@ -41,7 +41,11 @@ try:
             )
 
             if changed_percent >= MOTION_PERCENT_THRESHOLD and cooldown_finished:
-                print("Movement spotted!")
+                message = "Movement spotted!"
+                print(message)
+
+                with open("status.txt", "w", encoding="utf-8") as file:
+                    file.write(message)
                 last_alert_time = current_time
 
         #loop camera feedback
