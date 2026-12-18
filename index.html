@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>Tabby</h1>
+    <p id="status">Waiting for camera…</p>
+
+<!--Motion status displaying-->
+    <script>
+  fetch("status.txt")
+    .then(response => response.text())
+    .then(message => {
+      document.getElementById("status").textContent = message;
+    });
+</script>
+
+</body>
+</html>
