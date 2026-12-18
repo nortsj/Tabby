@@ -1,8 +1,10 @@
 import cv2
 import time
+from pathlib import Path
 
-#global camera variable
+#global variables
 cam = cv2.VideoCapture(0, cv2.CAP_AVFOUNDATION)
+status_file = Path(__file__).resolve().parent.parent / "Web" / "status.txt"
 
 #motion settings
 MOTION_PERCENT_THRESHOLD = 10.0
@@ -44,8 +46,7 @@ try:
                 message = "Movement spotted!"
                 print(message)
 
-                with open("status.txt", "w", encoding="utf-8") as file:
-                    file.write(message)
+                status_file.write_text(message, encoding="utf-8")
                 last_alert_time = current_time
 
         #loop camera feedback
