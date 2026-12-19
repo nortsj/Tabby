@@ -1,10 +1,12 @@
 import cv2
 import time
 from pathlib import Path
+import time
 
 #global variables
 cam = cv2.VideoCapture(0, cv2.CAP_AVFOUNDATION)
 status_file = Path(__file__).resolve().parent.parent / "Web" / "status.txt"
+DEVICE_NAME = input("Please enter your device name")
 
 #motion settings
 MOTION_PERCENT_THRESHOLD = 10.0
@@ -43,7 +45,8 @@ try:
             )
 
             if changed_percent >= MOTION_PERCENT_THRESHOLD and cooldown_finished:
-                message = "Movement spotted!"
+                date = time.strftime("%d/%m/%Y %H:%M:%S")
+                message = f"{DEVICE_NAME} @ {date}: Movement spotted!"
                 print(message)
 
                 status_file.write_text(message, encoding="utf-8")
