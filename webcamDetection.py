@@ -27,7 +27,7 @@ try:
 
         #detect motion
         grey = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        grey = cv2.GaussianBlur(grey, (21, 21), 0)
+        grey = cv2.GaussianBlur(grey, (21, 21), 0)  
 
         if previous_grey is not None:
             difference = cv2.absdiff(previous_grey, grey)
@@ -52,12 +52,19 @@ try:
                 status_file.write_text(message, encoding="utf-8")
                 last_alert_time = current_time
 
+
+
+
         #loop camera feedback
         previous_grey = grey
-        cv2.imshow("Tabby live camera", frame)
+#        cv2.imshow("Tabby live camera", frame)
+#        if cv2.waitKey(1) & 0xFF == ord("q"):
+#            break
 
-        if cv2.waitKey(1) & 0xFF == ord("q"):
-            break
 finally:
     cam.release()
-    cv2.destroyAllWindows()
+    stopped_at = time.strftime("%d/%m/%Y %H:%M:%S")
+    status_file.write_text(
+        f"{DEVICE_NAME}: Stopped @ {stopped_at}",
+        encoding="utf-8")
+#    cv2.destroyAllWindows()
