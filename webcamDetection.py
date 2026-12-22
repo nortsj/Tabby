@@ -5,7 +5,7 @@ import time
 
 #global variables
 cam = cv2.VideoCapture(0, cv2.CAP_AVFOUNDATION)
-status_file = Path(__file__).resolve().parent.parent / "Web" / "status.txt"
+status_file = Path(__file__).resolve().parent / "status.txt"
 DEVICE_NAME = input("Please enter your device name")
 
 #motion settings
